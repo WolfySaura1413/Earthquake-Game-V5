@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lisbon 1755</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            color: #fff;
+            user-select: none;
+        }
+
+        /* ----------------------------------
+           STAINED GLASS UI STYLE
+        ---------------------------------- */
+        button {
+            padding: 15px 34px;
+            font-size: 1.3em;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 3px solid #b48a3c;
+            background: linear-gradient(135deg, #5c0f16, #7a1e40, #3a1455);
+            color: #f4e7b8;
+            text-shadow: 0px 0px 6px rgba(255, 240, 200, 0.7);
+            box-shadow:
+                0 0 8px rgba(255, 230, 180, 0.4),
+                inset 0 0 14px rgba(255, 240, 200, 0.3);
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #7d2130, #a53a6c, #522080);
+            box-shadow:
+                0 0 12px rgba(255, 245, 210, 0.7),
+                inset 0 0 22px rgba(255, 240, 200, 0.6);
+            transform: scale(1.06);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* ----------------------------------
+           General UI
+        ---------------------------------- */
+        #gameContainer { text-align: center; }
+        canvas {
+            border: 4px solid #8b7355;
+            background: #2a2a2a;
+            image-rendering: pixelated;
+            display: none; /* <-- FIX SO START BUTTON WORKS */
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            padding: 40px;
+        }
+        .screen.active { display: flex; }
+
+        h1 {
+            font-size: 3em;
+            letter-spacing: 2px;
+            color: #f1d9a3;
+            text-shadow:
+                0 0 8px rgba(255,230,150,0.7),
+                0 0 18px rgba(200,150,70,0.5);
+        }
+
+        .char-option {
+            padding: 20px;
+            border: 3px solid #b48a3c;
+            background: rgba(40,20,45,0.6);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.25s;
+        }
+        .char-option:hover {
+            background: rgba(70,40,100,0.7);
+            transform: scale(1.05);
+            box-shadow: 0 0 14px rgba(255,230,180,0.5);
+        }
+    </style>
+</head>
+
+<body>
+<div id="gameContainer">
+
+    <!-- TITLE -->
+    <div id="titleScreen" class="screen active">
+        <h1>LISBON 1755</h1>
+        <p style="font-size: 1.2em;">The Great Earthquake</p>
+        <button onclick="showCharacterSelect()">START GAME</button>
+    </div>
+
+    <!-- CHARACTER SELECT -->
+    <div id="characterScreen" class="screen">
+        <h1>Choose Your Character</h1>
+        <div class="character-select" style="display:flex; gap:40px;">
+            <div class="char-option" onclick="selectCharacter('female')">
+                <h3>MAID</h3><p>Servant of Carmo</p>
+            </div>
+            <div class="char-option" onclick="selectCharacter('male')">
+                <h3>MARQUÊS</h3><p>Gentleman Visitor</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div id="controlsScreen" class="screen">
+        <h1>Controls</h1>
+        <p>Move: WASD / Arrows</p>
+        <p>Jump: Space</p>
+        <p>Interact: Enter</p>
+        <button onclick="startGame()">Continue</button>
+    </div>
+
+    <!-- GAME -->
+    <canvas id="gameCanvas" width="1000" height="600"></canvas>
+</div>
+
+<script>
+/* Your entire JS remains exactly as last version.
+Nothing about interaction, chalice, pope logic, or earthquake logic is changed.
+Only UI was modified. 
+(Paste the JS exactly here from the version I gave you previously.)
+*/
+</script>
+
+</body>
+</html>
